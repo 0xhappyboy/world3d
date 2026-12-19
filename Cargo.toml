@@ -8,3 +8,4 @@ license = "Apache-2.0"
 repository = "https://github.com/0xhappyboy/world3d"
 
 [dependencies]
+doublex = "0.1.0"
