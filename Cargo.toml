@@ -1,6 +1,6 @@
 [package]
 name = "world3d"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 authors = ["happyboy <superhappyboy1995@gmail.com>"]
 description = "A Rust 3D geometry kernel supporting both voxel and B-Rep representations, with primitive construction, boolean operations, measurement, tessellation, and STEP export."

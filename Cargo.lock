@@ -10,7 +10,7 @@ checksum = "695761ab565b8bb08e9c40eecf892f314efb6c6845d666215d3ff907504db7e4"
 
 [[package]]
 name = "world3d"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "doublex",
 ]
