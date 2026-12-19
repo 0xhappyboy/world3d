@@ -1,8 +1,9 @@
 #[cfg(test)]
 mod tests {
     use brepx::{
+        geom::Point3d,
         unit::PhysicalUnit,
-        world::{CartesianCoordinateSet, CartesianPoint, World},
+        world::{CartesianCoordinateSet, CartesianPoint, Object3D, World},
     };
     #[test]
     fn test_world_create_and_get() {
@@ -10,13 +11,13 @@ mod tests {
         let mut set = CartesianCoordinateSet::new();
         set.insert(CartesianPoint::new(0, 0, 0));
         set.insert(CartesianPoint::new(1, 2, 3));
-        world.insert("box1".to_string(), set);
+        world.insert("box1".to_string(), Object3D::from_voxels(set));
         eprintln!("world.len() = {}", world.len());
         eprintln!("world.unit() = {:?}", world.unit());
         eprintln!("world extents = ({}, {}, {})", world.x(), world.y(), world.z());
         let got = world.get("box1").expect("box1 should exist");
-        eprintln!("box1 point count = {}", got.len());
-        for p in got.iter() {
+        eprintln!("box1 point count = {}", got.voxels().len());
+        for p in got.voxels().iter() {
             eprintln!("box1 point = ({}, {}, {})", p.x, p.y, p.z);
         }
         assert_eq!(world.len(), 1);
@@ -25,9 +26,9 @@ mod tests {
         assert_eq!(world.x(), 100.0);
         assert_eq!(world.y(), 100.0);
         assert_eq!(world.z(), 100.0);
-        assert_eq!(got.len(), 2);
-        assert!(got.contains(&CartesianPoint::new(0, 0, 0)));
-        assert!(got.contains(&CartesianPoint::new(1, 2, 3)));
+        assert_eq!(got.voxels().len(), 2);
+        assert!(got.voxels().contains(&CartesianPoint::new(0, 0, 0)));
+        assert!(got.voxels().contains(&CartesianPoint::new(1, 2, 3)));
         let removed = world.remove("box1");
         eprintln!("removed = {}", removed.is_some());
         assert!(removed.is_some());
@@ -44,10 +45,10 @@ mod tests {
         assert_eq!(world.len(), 1);
         assert_eq!(set.len(), 3 * 4 * 5);
         let got = world.get("manual_box").expect("manual_box should exist");
-        assert_eq!(got.len(), 3 * 4 * 5);
-        assert!(got.contains(&CartesianPoint::new(2, 3, 4)));
-        assert!(got.contains(&CartesianPoint::new(4, 6, 8)));
-        assert!(!got.contains(&CartesianPoint::new(5, 7, 9)));
+        assert_eq!(got.voxels().len(), 3 * 4 * 5);
+        assert!(got.voxels().contains(&CartesianPoint::new(2, 3, 4)));
+        assert!(got.voxels().contains(&CartesianPoint::new(4, 6, 8)));
+        assert!(!got.voxels().contains(&CartesianPoint::new(5, 7, 9)));
     }
     #[test]
     fn test_world_add_preset_boxes() {
@@ -69,5 +70,32 @@ mod tests {
         assert!(world.get("default_box").is_some());
         assert!(world.get("plate").is_some());
         assert!(world.get("column").is_some());
+    }
+    #[test]
+    fn test_world_create_box_solid() {
+        let mut world = World::new(PhysicalUnit::Millimeter, 100.0, 100.0, 100.0);
+        let min = Point3d::new(0.0, 0.0, 0.0);
+        let max = Point3d::new(10.0, 10.0, 10.0);
+        let solid = world.create_box_solid("solid_box".to_string(), min, max);
+        eprintln!("solid_box face count = {}", solid.outer_shell().faces().len());
+        assert_eq!(world.len(), 1);
+        let obj = world.get("solid_box").expect("solid_box should exist");
+        assert!(obj.has_brep());
+        assert_eq!(obj.brep().unwrap().outer_shell().faces().len(), 6);
+    }
+    #[test]
+    fn test_world_object_dual_representation() {
+        let mut world = World::new(PhysicalUnit::Millimeter, 100.0, 100.0, 100.0);
+        let min = Point3d::new(0.0, 0.0, 0.0);
+        let max = Point3d::new(5.0, 5.0, 5.0);
+        let solid = world.create_box_solid("dual_box".to_string(), min, max);
+        let obj = world.get_mut("dual_box").expect("dual_box should exist");
+        let mut voxels = CartesianCoordinateSet::new();
+        voxels.insert(CartesianPoint::new(0, 0, 0));
+        voxels.insert(CartesianPoint::new(1, 1, 1));
+        *obj.voxels_mut() = voxels;
+        assert!(obj.has_brep());
+        assert_eq!(obj.voxels().len(), 2);
+        assert_eq!(obj.brep().unwrap().outer_shell().faces().len(), 6);
     }
 }

@@ -1,4 +1,4 @@
-use crate::world::{CartesianCoordinateSet, CartesianPoint, World};
+use crate::world::{CartesianCoordinateSet, CartesianPoint, Object3D, World};
 /// Unit cube: 1×1×1 voxel at the origin.
 pub const UNIT_CUBE_MIN: CartesianPoint = CartesianPoint { x: 0, y: 0, z: 0 };
 pub const UNIT_CUBE_MAX: CartesianPoint = CartesianPoint { x: 1, y: 1, z: 1 };
@@ -27,7 +27,7 @@ impl World {
                 }
             }
         }
-        self.insert(id, set.clone());
+        self.insert(id, Object3D::from_voxels(set.clone()));
         set
     }
     /// Create the preset unit cube and insert it under `id`.
