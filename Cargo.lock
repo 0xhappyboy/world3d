@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "brepx"
+name = "world3d"
 version = "0.1.0"

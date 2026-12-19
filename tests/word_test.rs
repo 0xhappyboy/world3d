@@ -1,6 +1,6 @@
 #[cfg(test)]
 mod tests {
-    use brepx::{
+    use world3d::{
         geom::Point3d,
         unit::PhysicalUnit,
         world::{CartesianCoordinateSet, CartesianPoint, Object3D, World},
