@@ -1,4 +1,4 @@
-use crate::geom::Point3d;
+use crate::brep::Point3d;
 /// A topological vertex referencing a 3D point.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Vertex {

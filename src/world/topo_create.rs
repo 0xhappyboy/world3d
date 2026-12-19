@@ -1,6 +1,4 @@
-use crate::geom::{Curve, Point3d, Surface};
-use crate::topo::{Edge, Face, Shell, Solid, Vertex, Wire};
-use crate::world::{Object3D, World};
+use crate::{brep::{Curve, Edge, Face, Point3d, Shell, Solid, Surface, Vertex, Wire}, world::{Object3D, World}};
 impl World {
     /// Create a box solid from min/max corners and insert it under `id`.
     pub fn create_box_solid(&mut self, id: String, min: Point3d, max: Point3d) -> Solid {

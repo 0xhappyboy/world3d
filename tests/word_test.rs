@@ -1,9 +1,10 @@
 #[cfg(test)]
 mod tests {
     use world3d::{
-        geom::Point3d,
+        brep::Point3d,
         unit::PhysicalUnit,
-        world::{CartesianCoordinateSet, CartesianPoint, Object3D, World},
+        voxel::{CartesianCoordinateSet, CartesianPoint},
+        world::{Object3D, World},
     };
     #[test]
     fn test_world_create_and_get() {

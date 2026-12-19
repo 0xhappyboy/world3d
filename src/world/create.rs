@@ -1,4 +1,5 @@
-use crate::world::{CartesianCoordinateSet, CartesianPoint, Object3D, World};
+use crate::voxel::{CartesianCoordinateSet, CartesianPoint};
+use crate::world::{Object3D, World};
 /// Unit cube: 1×1×1 voxel at the origin.
 pub const UNIT_CUBE_MIN: CartesianPoint = CartesianPoint { x: 0, y: 0, z: 0 };
 pub const UNIT_CUBE_MAX: CartesianPoint = CartesianPoint { x: 1, y: 1, z: 1 };

@@ -1,5 +1,5 @@
 use super::Wire;
-use crate::geom::Surface;
+use crate::brep::Surface;
 /// A topological face referencing a surface and boundary wires.
 #[derive(Debug, Clone)]
 pub struct Face {

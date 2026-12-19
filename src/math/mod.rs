@@ -1,1 +1,2 @@
-// math mod
+pub mod vector;
+pub use vector::*;

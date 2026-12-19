@@ -1,4 +1,4 @@
-use crate::{geom::Curve, topo::Vertex};
+use crate::brep::{Curve, Vertex};
 /// A topological edge referencing a 3D curve and two vertices.
 #[derive(Debug, Clone)]
 pub struct Edge {

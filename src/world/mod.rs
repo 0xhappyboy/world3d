@@ -1,10 +1,6 @@
-pub mod cartesian;
-pub mod create;
 pub mod topo_create;
-use crate::topo::Solid;
-use crate::unit::PhysicalUnit;
-pub use cartesian::*;
-pub use create::*;
+pub mod create;
+use crate::{brep::Solid, unit::PhysicalUnit, voxel::CartesianCoordinateSet};
 use std::collections::HashMap;
 /// A 3D object with dual representation: voxel + B-rep.
 #[derive(Debug, Clone)]

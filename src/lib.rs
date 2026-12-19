@@ -1,10 +1,6 @@
-pub mod r#bool;
-pub mod geom;
+pub mod brep;
 pub mod math;
 pub mod measure;
-pub mod mesh;
-pub mod prim;
-pub mod step;
-pub mod topo;
 pub mod unit;
+pub mod voxel;
 pub mod world;

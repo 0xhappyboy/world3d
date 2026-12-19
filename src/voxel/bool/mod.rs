@@ -1,4 +1,4 @@
-use crate::{bool::op::BoolOp, world::CartesianCoordinateSet};
+use crate::voxel::{CartesianCoordinateSet, op::BoolOp};
 pub mod difference;
 pub mod intersect;
 pub mod op;
