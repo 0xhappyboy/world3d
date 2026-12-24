@@ -9,3 +9,6 @@ repository = "https://github.com/0xhappyboy/world3d"
 
 [dependencies]
 doublex = "0.1.0"
+
+[dev-dependencies]
+kiss3d = "0.35"

@@ -2,9 +2,10 @@
 mod tests {
     use world3d::{
         brep::Point3d,
+        three_d::Object3D,
         unit::PhysicalUnit,
         voxel::{CartesianCoordinateSet, CartesianPoint},
-        world::{Object3D, World},
+        world::{World, presets},
     };
     #[test]
     fn test_world_create_and_get() {
@@ -54,10 +55,10 @@ mod tests {
     #[test]
     fn test_world_add_preset_boxes() {
         let mut world = World::new(PhysicalUnit::Millimeter, 200.0, 200.0, 200.0);
-        let unit_cube = world.create_unit_cube("unit_cube".to_string());
-        let default_box = world.create_default_box("default_box".to_string());
-        let plate = world.create_plate("plate".to_string());
-        let column = world.create_column("column".to_string());
+        let unit_cube = presets::create_unit_cube(&mut world, "unit_cube".to_string());
+        let default_box = presets::create_default_box(&mut world, "default_box".to_string());
+        let plate = presets::create_plate(&mut world, "plate".to_string());
+        let column = presets::create_column(&mut world, "column".to_string());
         eprintln!("unit_cube point count = {}", unit_cube.len());
         eprintln!("default_box point count = {}", default_box.len());
         eprintln!("plate point count = {}", plate.len());

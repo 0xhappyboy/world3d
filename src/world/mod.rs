@@ -1,51 +1,11 @@
-pub mod topo_create;
 pub mod create;
-use crate::{brep::Solid, unit::PhysicalUnit, voxel::CartesianCoordinateSet};
+pub mod getter;
+pub mod iter;
+pub mod presets;
+pub mod transform;
+pub mod types;
+use crate::{three_d::Object3D, unit::PhysicalUnit};
 use std::collections::HashMap;
-/// A 3D object with dual representation: voxel + B-rep.
-#[derive(Debug, Clone)]
-pub struct Object3D {
-    voxels: CartesianCoordinateSet,
-    brep: Option<Solid>,
-}
-impl Object3D {
-    /// Create from voxels only.
-    pub fn from_voxels(voxels: CartesianCoordinateSet) -> Self {
-        Self { voxels, brep: None }
-    }
-    /// Create from B-rep only.
-    pub fn from_brep(brep: Solid) -> Self {
-        Self { voxels: CartesianCoordinateSet::new(), brep: Some(brep) }
-    }
-    /// Create with both representations.
-    pub fn new(voxels: CartesianCoordinateSet, brep: Solid) -> Self {
-        Self { voxels, brep: Some(brep) }
-    }
-    /// Voxel data of this object.
-    pub fn voxels(&self) -> &CartesianCoordinateSet {
-        &self.voxels
-    }
-    /// Mutable voxel data.
-    pub fn voxels_mut(&mut self) -> &mut CartesianCoordinateSet {
-        &mut self.voxels
-    }
-    /// B-rep data of this object, if present.
-    pub fn brep(&self) -> Option<&Solid> {
-        self.brep.as_ref()
-    }
-    /// Mutable B-rep data, if present.
-    pub fn brep_mut(&mut self) -> Option<&mut Solid> {
-        self.brep.as_mut()
-    }
-    /// Set B-rep data.
-    pub fn set_brep(&mut self, brep: Solid) {
-        self.brep = Some(brep);
-    }
-    /// Whether this object has B-rep data.
-    pub fn has_brep(&self) -> bool {
-        self.brep.is_some()
-    }
-}
 /// The single entry point of the discrete geometry world.
 pub struct World {
     objects: HashMap<String, Object3D>,
@@ -79,24 +39,26 @@ impl World {
     pub fn insert(&mut self, id: String, object: Object3D) -> Option<Object3D> {
         self.objects.insert(id, object)
     }
-    /// Get an object by id.
-    pub fn get(&self, id: &str) -> Option<&Object3D> {
-        self.objects.get(id)
-    }
-    /// Get a mutable object by id.
-    pub fn get_mut(&mut self, id: &str) -> Option<&mut Object3D> {
-        self.objects.get_mut(id)
-    }
     /// Remove an object by id.
     pub fn remove(&mut self, id: &str) -> Option<Object3D> {
         self.objects.remove(id)
     }
-    /// Number of objects in the world.
-    pub fn len(&self) -> usize {
+    pub(crate) fn objects_iter(&self) -> impl Iterator<Item = (&String, &Object3D)> {
+        self.objects.iter()
+    }
+    pub(crate) fn objects_iter_mut(&mut self) -> impl Iterator<Item = (&String, &mut Object3D)> {
+        self.objects.iter_mut()
+    }
+    pub(crate) fn objects_get(&self, id: &str) -> Option<&Object3D> {
+        self.objects.get(id)
+    }
+    pub(crate) fn objects_get_mut(&mut self, id: &str) -> Option<&mut Object3D> {
+        self.objects.get_mut(id)
+    }
+    pub(crate) fn objects_len(&self) -> usize {
         self.objects.len()
     }
-    /// Whether the world is empty.
-    pub fn is_empty(&self) -> bool {
+    pub(crate) fn objects_is_empty(&self) -> bool {
         self.objects.is_empty()
     }
 }

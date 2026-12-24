@@ -2,9 +2,7 @@
 mod tests {
     use std::time::Instant;
     use world3d::{
-        unit::PhysicalUnit,
-        voxel::{CartesianCoordinateSet, CartesianPoint},
-        world::{Object3D, World},
+        three_d::Object3D, unit::PhysicalUnit, voxel::{CartesianCoordinateSet, CartesianPoint}, world::World,
     };
     #[test]
     fn test_large_scene_performance() {
